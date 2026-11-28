@@ -1,0 +1,576 @@
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
+
+const STORAGE_KEY = 'rayanaa-lang'
+
+const dict = {
+  en: {
+    'brand.tagline': 'Goodness in Every Choice',
+    'brand.name': 'Rayanaa',
+
+    'nav.home': 'Home',
+    'nav.about': 'About Us',
+    'nav.products': 'Our Products',
+    'nav.partners': 'Partnerships',
+    'nav.contact': 'Contact Us',
+    'nav.menu': 'Menu',
+    'nav.close': 'Close',
+
+    'cta.explore': 'Explore Our Products',
+    'cta.partner': 'Become a Business Partner',
+    'cta.becomePartner': 'Become a Partner',
+    'cta.viewProducts': 'View Products',
+    'cta.viewDetails': 'View Details',
+    'cta.viewAll': 'View all products',
+    'cta.all': 'All',
+    'cta.back': 'Back to products',
+    'cta.contactUs': 'Contact Us',
+    'cta.requestInfo': 'Request Product Information',
+    'cta.sendInquiry': 'Submit Inquiry',
+    'cta.sending': 'Sending…',
+    'cta.save': 'Save',
+    'cta.saving': 'Saving…',
+    'cta.saved': 'Saved',
+    'cta.cancel': 'Cancel',
+    'cta.edit': 'Edit',
+    'cta.delete': 'Delete',
+    'cta.add': 'Add',
+    'cta.signIn': 'Sign in',
+    'cta.signOut': 'Sign out',
+    'cta.upload': 'Upload image',
+    'cta.uploading': 'Uploading…',
+    'cta.close': 'Close',
+
+    'home.kicker': 'Rayanaa Food Products',
+    'home.introTitle': 'A World of Goodness, Under One Name',
+    'home.categoriesTitle': 'Explore Our Categories',
+    'home.categoriesSub': 'Nine food families, one standard of care — from the pantry shelf to the frozen aisle.',
+    'home.whyTitle': 'Why Choose Rayanaa?',
+    'home.whySub': 'A simple promise: food that performs the way it should, every time.',
+    'home.featuredTitle': 'Featured Products',
+    'home.featuredSub': 'A selection from across the Rayanaa range.',
+    'home.partnerKicker': 'Business Partnerships',
+    'home.partnerTitle': "Let's Grow Together",
+    'home.partnerBody':
+      'Are you a distributor, wholesaler, retailer or food-service business? Discover partnership opportunities with Rayanaa.',
+    'home.contactTitle': 'Talk to Rayanaa',
+    'home.contactBody':
+      'Questions about a product, a category or a supply requirement? Our team is ready to help.',
+
+    'why.1.title': 'Commitment to Quality',
+    'why.1.body': 'Every category is held to the same careful standard, from selection to packing.',
+    'why.2.title': 'Carefully Selected Ingredients',
+    'why.2.body': 'We choose ingredients for their flavour, texture and consistency in the kitchen.',
+    'why.3.title': 'Product Variety',
+    'why.3.body': 'Canned goods, pulses, oils, tahini, herbs, spreads and frozen produce in one range.',
+    'why.4.title': 'Consistent Standards',
+    'why.4.body': 'The same product should taste the same on every shelf, in every market.',
+    'why.5.title': 'Customer Satisfaction',
+    'why.5.body': 'Clear information, responsive answers and follow-through after the order.',
+    'why.6.title': 'Business Partnership',
+    'why.6.body': 'Support for distributors, retailers and food-service partners as they grow.',
+
+    'pillar.1.title': 'Quality Products',
+    'pillar.1.body': 'One standard of care, from selection through to packing.',
+    'pillar.2.title': 'Natural Goodness',
+    'pillar.2.body': 'Ingredients chosen for their flavour, texture and everyday performance.',
+    'pillar.3.title': 'Global Standards',
+    'pillar.3.body': 'Specifications and packaging agreed clearly with every partner.',
+    'pillar.4.title': 'Growing Together',
+    'pillar.4.body': 'Long-term support for the distributors, retailers and kitchens we supply.',
+
+    'about.kicker': 'About Rayanaa',
+    'about.title': 'Our Passion Is Good Food.',
+    'about.philosophy': 'Our Philosophy',
+    'about.vision': 'Vision',
+    'about.mission': 'Mission',
+    'about.values': 'Core Values',
+    'about.quality': 'Our Commitment to Product Quality',
+    'about.customers': 'Our Commitment to Customers and Partners',
+
+    'products.kicker': 'Our Products',
+    'products.title': 'A Range Built for Real Kitchens',
+    'products.sub':
+      'Browse by category or search the range. Every product page can be shared with your buying team.',
+    'products.search': 'Search products…',
+    'products.noResults': 'No products match your search yet.',
+    'products.clear': 'Clear filters',
+    'products.count': 'products',
+    'products.note':
+      'Availability, packaging and specifications vary by market and are confirmed with your order.',
+    'products.category': 'Category',
+    'detail.packaging': 'Packaging Options',
+    'detail.sizes': 'Available Sizes',
+    'detail.storage': 'Storage',
+    'detail.ingredients': 'Ingredients',
+    'detail.nutrition': 'Nutritional Information',
+    'detail.spec': 'Product Specification Sheet',
+    'detail.specOpen': 'Download specification',
+    'detail.related': 'Related Products',
+    'detail.notFound': 'We could not find that product.',
+    'detail.onRequest': 'Available on request',
+    'detail.overview': 'Product Overview',
+
+    'partners.kicker': 'Business Partnerships',
+    'partners.title': 'Your Trusted Food Business Partner.',
+    'partners.intro':
+      'Rayanaa works with importers, exporters, distributors, wholesalers, supermarkets, retail chains, restaurants, hotels and food-service companies. Tell us what you need and we will look at how the range fits your market.',
+    'partners.portfolioTitle': 'Product Portfolio Overview',
+    'partners.portfolioBody':
+      'Nine food categories covering ambient pantry goods and frozen produce — enough to build a shelf, a menu or a full container.',
+    'partners.wholesaleTitle': 'Wholesale Inquiries',
+    'partners.wholesaleBody':
+      'Share your required categories and expected volumes and we will respond with the right formats.',
+    'partners.distributionTitle': 'Distribution Opportunities',
+    'partners.distributionBody':
+      'We are interested in partners who can represent the brand well in their market over the long term.',
+    'partners.privateLabelTitle': 'Private-Label Inquiries',
+    'partners.privateLabelBody':
+      'Private-label projects can be discussed case by case — tell us your packaging and product requirements.',
+    'partners.internationalTitle': 'International Business',
+    'partners.internationalBody':
+      'For cross-border supply, include your destination market, port and expected order size in your message.',
+    'partners.formTitle': 'Business Inquiry',
+    'partners.formSub': 'Fields marked with an asterisk are required.',
+
+    'audience.importers': 'Importers',
+    'audience.exporters': 'Exporters',
+    'audience.distributors': 'Distributors',
+    'audience.wholesalers': 'Wholesalers',
+    'audience.supermarkets': 'Supermarkets',
+    'audience.retail': 'Retail chains',
+    'audience.restaurants': 'Restaurants',
+    'audience.hotels': 'Hotels',
+    'audience.foodservice': 'Food-service companies',
+
+    'contact.kicker': 'Contact',
+    'contact.title': 'We Would Love to Hear From You',
+    'contact.sub':
+      'Send a message about products, distribution or any business enquiry. We reply to every serious inquiry.',
+    'contact.formTitle': 'Send a Message',
+    'contact.email': 'Email',
+    'contact.phone': 'Phone',
+    'contact.whatsapp': 'WhatsApp',
+    'contact.address': 'Business Address',
+    'contact.social': 'Follow Rayanaa',
+    'contact.notListed': 'Contact details are being updated. Send us a message above and we will reply.',
+    'contact.map': 'Location',
+
+    'form.name': 'Full name',
+    'form.company': 'Company name',
+    'form.email': 'Business email',
+    'form.phone': 'Phone / WhatsApp',
+    'form.country': 'Country',
+    'form.businessType': 'Business type',
+    'form.categories': 'Interested product categories',
+    'form.quantity': 'Estimated order quantity',
+    'form.message': 'Message',
+    'form.subject': 'Subject',
+    'form.notes': 'Notes',
+    'form.selectType': 'Select business type',
+    'form.required': 'Please fill in the required fields.',
+    'form.badEmail': 'Please enter a valid email address.',
+    'form.success': 'Your email draft is ready.',
+    'form.successBody': 'Your email application should open with the inquiry details. Please review and send the email to complete your inquiry.',
+    'form.sendAnother': 'Send another message',
+
+    'footer.about': 'Rayanaa is a food brand offering canned foods, pulses, oils, tahini, herbs, spreads and frozen produce under one name.',
+    'footer.quick': 'Quick Links',
+    'footer.categories': 'Categories',
+    'footer.contact': 'Contact',
+    'footer.legal': 'Legal',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms and Conditions',
+    'footer.rights': 'All rights reserved.',
+    'footer.credits': 'Photography via Unsplash contributors.',
+    'footer.admin': 'Admin',
+
+    'legal.privacyTitle': 'Privacy Policy',
+    'legal.termsTitle': 'Terms and Conditions',
+    'legal.updated': 'Last updated',
+    'legal.privacyBody': [
+      'This website is operated by Rayanaa. This policy explains what information we collect when you use the site and how it is used.',
+      'Information you send us: when you submit a contact or business inquiry form, we store the details you provide — your name, company, email, phone number, country, business type, interested categories, estimated quantity and message — so that we can respond to you.',
+      'How we use it: your information is used only to answer your inquiry and to follow up on business or product questions. We do not sell it, and we do not share it with third parties for their own marketing.',
+      'Storage: inquiry submissions are stored in this website’s secure database and are visible only to the Rayanaa team.',
+      'Cookies and local storage: the site keeps a small preference on your device to remember the language you chose. No advertising or cross-site tracking cookies are set by this site.',
+      'Your choices: you may ask us to delete an inquiry you submitted by contacting us through the contact form.',
+    ],
+    'legal.termsBody': [
+      'The content of this website is provided for general information about Rayanaa and its product range.',
+      'Product availability: products shown here are examples of the categories Rayanaa offers. Availability, packaging and specifications vary by market and are confirmed with your order or quotation.',
+      'No offer: nothing on this site constitutes a binding offer, price list or guarantee of supply. Commercial terms are agreed in writing between Rayanaa and the business partner.',
+      'Accuracy: we work to keep descriptions accurate, but details may be updated or corrected without notice.',
+      'Intellectual property: the Rayanaa name, logo and site content belong to Rayanaa and may not be reused without permission.',
+      'Governing terms: any supply relationship is governed by the terms agreed between the parties in writing.',
+    ],
+
+    'notFound.title': 'This page has moved on',
+    'notFound.body': 'The page you are looking for is not here.',
+    'notFound.cta': 'Back to home',
+
+    'admin.title': 'Website Dashboard',
+    'admin.gateTitle': 'Website owner sign-in',
+    'admin.gateBody':
+      'This dashboard manages products, categories, page content and incoming inquiries. Sign in with the account that owns this website.',
+    'admin.notOwner': 'This account does not own this website.',
+    'admin.tab.products': 'Products',
+    'admin.tab.categories': 'Categories',
+    'admin.tab.content': 'Site Content',
+    'admin.tab.inquiries': 'Inquiries',
+    'admin.productsHint': 'Products appear on the site only when published.',
+    'admin.newProduct': 'New product',
+    'admin.editProduct': 'Edit product',
+    'admin.newCategory': 'New category',
+    'admin.editCategory': 'Edit category',
+    'admin.field.nameEn': 'Name (English)',
+    'admin.field.nameAr': 'Name (Arabic)',
+    'admin.field.descEn': 'Short description (English)',
+    'admin.field.descAr': 'Short description (Arabic)',
+    'admin.field.slug': 'URL slug',
+    'admin.field.image': 'Image URL',
+    'admin.field.category': 'Category',
+    'admin.field.order': 'Display order',
+    'admin.field.packaging': 'Packaging options',
+    'admin.field.sizes': 'Available sizes',
+    'admin.field.storage': 'Storage',
+    'admin.field.ingredients': 'Ingredients',
+    'admin.field.nutrition': 'Nutritional information',
+    'admin.field.spec': 'Specification sheet URL',
+    'admin.field.status': 'Status',
+    'admin.field.featured': 'Featured on home page',
+    'admin.status.published': 'Published',
+    'admin.status.hidden': 'Hidden',
+    'admin.savedOk': 'Changes saved.',
+    'admin.deleteConfirm': 'Delete this item permanently?',
+    'admin.langHint': 'Fill in both languages — the site switches between them.',
+    'admin.contentHero': 'Home page hero',
+    'admin.contentIntro': 'Brand introduction',
+    'admin.contentAbout': 'About page',
+    'admin.contentContact': 'Contact details',
+    'admin.contentSeo': 'SEO',
+    'admin.emptyInquiries': 'No inquiries yet.',
+    'admin.inq.status': 'Status',
+    'admin.inq.new': 'New',
+    'admin.inq.contacted': 'Contacted',
+    'admin.inq.progress': 'In progress',
+    'admin.inq.completed': 'Completed',
+    'admin.inq.notes': 'Internal notes',
+    'admin.inq.noNotes': 'No notes yet',
+    'admin.inq.kind': 'Type',
+    'admin.inq.partnership': 'Partnership',
+    'admin.inq.contact': 'Contact',
+    'admin.products.empty': 'No products yet. Add your first one.',
+  },
+
+  ar: {
+    'brand.tagline': 'الخير في كل اختيار',
+    'brand.name': 'ريانا',
+
+    'nav.home': 'الرئيسية',
+    'nav.about': 'من نحن',
+    'nav.products': 'منتجاتنا',
+    'nav.partners': 'الشراكات',
+    'nav.contact': 'اتصل بنا',
+    'nav.menu': 'القائمة',
+    'nav.close': 'إغلاق',
+
+    'cta.explore': 'استكشف منتجاتنا',
+    'cta.partner': 'كن شريكاً تجارياً',
+    'cta.becomePartner': 'كن شريكاً',
+    'cta.viewProducts': 'عرض المنتجات',
+    'cta.viewDetails': 'عرض التفاصيل',
+    'cta.viewAll': 'عرض جميع المنتجات',
+    'cta.all': 'الكل',
+    'cta.back': 'العودة إلى المنتجات',
+    'cta.contactUs': 'اتصل بنا',
+    'cta.requestInfo': 'اطلب معلومات المنتج',
+    'cta.sendInquiry': 'إرسال الطلب',
+    'cta.sending': 'جارٍ الإرسال…',
+    'cta.save': 'حفظ',
+    'cta.saving': 'جارٍ الحفظ…',
+    'cta.saved': 'تم الحفظ',
+    'cta.cancel': 'إلغاء',
+    'cta.edit': 'تعديل',
+    'cta.delete': 'حذف',
+    'cta.add': 'إضافة',
+    'cta.signIn': 'تسجيل الدخول',
+    'cta.signOut': 'تسجيل الخروج',
+    'cta.upload': 'رفع صورة',
+    'cta.uploading': 'جارٍ الرفع…',
+    'cta.close': 'إغلاق',
+
+    'home.kicker': 'منتجات ريانا الغذائية',
+    'home.introTitle': 'عالم من الخير تحت اسم واحد',
+    'home.categoriesTitle': 'تعرّف على أقسامنا',
+    'home.categoriesSub': 'تسعة أقسام غذائية بمعيار واحد من العناية — من رف المؤن إلى ثلاجة المجمدات.',
+    'home.whyTitle': 'لماذا ريانا؟',
+    'home.whySub': 'وعد بسيط: طعام يؤدي كما ينبغي، في كل مرة.',
+    'home.featuredTitle': 'منتجات مختارة',
+    'home.featuredSub': 'مختارات من مختلف أقسام ريانا.',
+    'home.partnerKicker': 'الشراكات التجارية',
+    'home.partnerTitle': 'لننمو معاً',
+    'home.partnerBody':
+      'هل أنت موزّع أو تاجر جملة أو بائع تجزئة أو شركة خدمات غذائية؟ اكتشف فرص الشراكة مع ريانا.',
+    'home.contactTitle': 'تحدّث إلى ريانا',
+    'home.contactBody': 'لديك سؤال عن منتج أو قسم أو احتياج توريد؟ فريقنا جاهز للمساعدة.',
+
+    'why.1.title': 'التزام بالجودة',
+    'why.1.body': 'كل قسم يخضع للمعيار نفسه من العناية، من الاختيار إلى التعبئة.',
+    'why.2.title': 'مكوّنات مختارة بعناية',
+    'why.2.body': 'نختار المكوّنات من أجل نكهتها وقوامها وثباتها في المطبخ.',
+    'why.3.title': 'تنوّع المنتجات',
+    'why.3.body': 'معلبات وبقوليات وزيوت وطحينة وأعشاب ودهون نباتية ومجمدات في مجموعة واحدة.',
+    'why.4.title': 'معايير ثابتة',
+    'why.4.body': 'المنتج نفسه ينبغي أن يكون بنفس الطعم على كل رف وفي كل سوق.',
+    'why.5.title': 'رضا العملاء',
+    'why.5.body': 'معلومات واضحة، وإجابات سريعة، ومتابعة بعد الطلب.',
+    'why.6.title': 'شراكة تجارية',
+    'why.6.body': 'دعم للموزعين وتجار التجزئة وشركات الخدمات الغذائية أثناء نموهم.',
+
+    'pillar.1.title': 'منتجات عالية الجودة',
+    'pillar.1.body': 'معيار واحد من العناية، من الاختيار حتى التعبئة.',
+    'pillar.2.title': 'خير طبيعي',
+    'pillar.2.body': 'مكوّنات مختارة من أجل نكهتها وقوامها وأدائها اليومي.',
+    'pillar.3.title': 'معايير عالمية',
+    'pillar.3.body': 'مواصفات وتعبئة تُتفق بوضوح مع كل شريك.',
+    'pillar.4.title': 'النمو معاً',
+    'pillar.4.body': 'دعم طويل الأمد للموزعين وتجار التجزئة والمطابخ التي نخدمها.',
+
+    'about.kicker': 'عن ريانا',
+    'about.title': 'شغفنا هو الطعام الجيّد.',
+    'about.philosophy': 'فلسفتنا',
+    'about.vision': 'رؤيتنا',
+    'about.mission': 'مهمتنا',
+    'about.values': 'قيمنا الأساسية',
+    'about.quality': 'التزامنا بجودة المنتج',
+    'about.customers': 'التزامنا تجاه العملاء والشركاء',
+
+    'products.kicker': 'منتجاتنا',
+    'products.title': 'مجموعة مصممة للمطابخ الحقيقية',
+    'products.sub': 'تصفّح حسب القسم أو ابحث في المجموعة. يمكنك مشاركة صفحة أي منتج مع فريق المشتريات.',
+    'products.search': 'ابحث عن منتج…',
+    'products.noResults': 'لا توجد منتجات مطابقة لبحثك بعد.',
+    'products.clear': 'مسح عوامل التصفية',
+    'products.count': 'منتج',
+    'products.note': 'يتغيّر التوافر والتعبئة والمواصفات حسب السوق ويُؤكَّد مع طلبك.',
+    'products.category': 'القسم',
+
+    'detail.packaging': 'خيارات التعبئة',
+    'detail.sizes': 'الأحجام المتاحة',
+    'detail.storage': 'التخزين',
+    'detail.ingredients': 'المكوّنات',
+    'detail.nutrition': 'المعلومات الغذائية',
+    'detail.spec': 'ورقة مواصفات المنتج',
+    'detail.specOpen': 'تحميل المواصفات',
+    'detail.related': 'منتجات ذات صلة',
+    'detail.notFound': 'لم نتمكن من العثور على هذا المنتج.',
+    'detail.onRequest': 'متاح عند الطلب',
+    'detail.overview': 'نظرة على المنتج',
+
+    'partners.kicker': 'الشراكات التجارية',
+    'partners.title': 'شريكك الموثوق في تجارة الغذاء.',
+    'partners.intro':
+      'تعمل ريانا مع المستوردين والمصدّرين والموزعين وتجار الجملة والمتاجر الكبرى وسلاسل التجزئة والمطاعم والفنادق وشركات الخدمات الغذائية. أخبرنا بما تحتاجه وسنبحث كيف تناسب المجموعة سوقك.',
+    'partners.portfolioTitle': 'نظرة على مجموعة المنتجات',
+    'partners.portfolioBody':
+      'تسعة أقسام غذائية تغطي مؤن الرفوف والمجمدات — ما يكفي لبناء رف أو قائمة طعام أو حاوية كاملة.',
+    'partners.wholesaleTitle': 'طلبات الجملة',
+    'partners.wholesaleBody': 'شاركنا الأقسام المطلوبة والكميات المتوقعة وسنعود إليك بالعبوات المناسبة.',
+    'partners.distributionTitle': 'فرص التوزيع',
+    'partners.distributionBody': 'نهتم بشركاء قادرين على تمثيل العلامة بشكل جيد في سوقهم على المدى الطويل.',
+    'partners.privateLabelTitle': 'استفسارات العلامة الخاصة',
+    'partners.privateLabelBody':
+      'يمكن مناقشة مشاريع العلامة الخاصة حالة بحالة — أخبرنا باحتياجاتك من التعبئة والمنتج.',
+    'partners.internationalTitle': 'الأعمال الدولية',
+    'partners.internationalBody':
+      'للتوريد عبر الحدود، أضف في رسالتك سوق الوصول والميناء وحجم الطلب المتوقع.',
+    'partners.formTitle': 'استفسار تجاري',
+    'partners.formSub': 'الحقول المعلّمة بنجمة مطلوبة.',
+
+    'audience.importers': 'المستوردون',
+    'audience.exporters': 'المصدّرون',
+    'audience.distributors': 'الموزّعون',
+    'audience.wholesalers': 'تجار الجملة',
+    'audience.supermarkets': 'المتاجر الكبرى',
+    'audience.retail': 'سلاسل التجزئة',
+    'audience.restaurants': 'المطاعم',
+    'audience.hotels': 'الفنادق',
+    'audience.foodservice': 'شركات الخدمات الغذائية',
+
+    'contact.kicker': 'تواصل',
+    'contact.title': 'يسعدنا أن نسمع منك',
+    'contact.sub': 'أرسل رسالة عن المنتجات أو التوزيع أو أي استفسار تجاري. نرد على كل استفسار جدي.',
+    'contact.formTitle': 'أرسل رسالة',
+    'contact.email': 'البريد الإلكتروني',
+    'contact.phone': 'الهاتف',
+    'contact.whatsapp': 'واتساب',
+    'contact.address': 'عنوان العمل',
+    'contact.social': 'تابع ريانا',
+    'contact.notListed': 'يجري تحديث بيانات التواصل. أرسل لنا رسالة بالأعلى وسنرد عليك.',
+    'contact.map': 'الموقع',
+
+    'form.name': 'الاسم الكامل',
+    'form.company': 'اسم الشركة',
+    'form.email': 'البريد الإلكتروني للعمل',
+    'form.phone': 'الهاتف / واتساب',
+    'form.country': 'الدولة',
+    'form.businessType': 'نوع النشاط',
+    'form.categories': 'أقسام المنتجات المهتم بها',
+    'form.quantity': 'الكمية المتوقعة للطلب',
+    'form.message': 'الرسالة',
+    'form.subject': 'الموضوع',
+    'form.notes': 'ملاحظات',
+    'form.selectType': 'اختر نوع النشاط',
+    'form.required': 'يرجى تعبئة الحقول المطلوبة.',
+    'form.badEmail': 'يرجى إدخال بريد إلكتروني صالح.',
+    'form.success': 'تم تجهيز رسالة البريد الإلكتروني.',
+    'form.successBody': 'يُفترض أن يفتح تطبيق البريد برسالتك جاهزة. راجع التفاصيل ثم أرسل البريد لإتمام الاستفسار.',
+    'form.sendAnother': 'إرسال رسالة أخرى',
+
+    'footer.about': 'ريانا علامة غذائية تقدّم المعلبات والبقوليات والزيوت والطحينة والأعشاب والدهون النباتية والمجمدات تحت اسم واحد.',
+    'footer.quick': 'روابط سريعة',
+    'footer.categories': 'الأقسام',
+    'footer.contact': 'تواصل',
+    'footer.legal': 'قانوني',
+    'footer.privacy': 'سياسة الخصوصية',
+    'footer.terms': 'الشروط والأحكام',
+    'footer.rights': 'جميع الحقوق محفوظة.',
+    'footer.credits': 'الصور من مساهمي Unsplash.',
+    'footer.admin': 'الإدارة',
+
+    'legal.privacyTitle': 'سياسة الخصوصية',
+    'legal.termsTitle': 'الشروط والأحكام',
+    'legal.updated': 'آخر تحديث',
+    'legal.privacyBody': [
+      'يدير هذا الموقع موقع ريانا. توضح هذه السياسة المعلومات التي نجمعها عند استخدامك للموقع وكيفية استخدامها.',
+      'المعلومات التي ترسلها: عند إرسال نموذج تواصل أو استفسار تجاري، نخزّن البيانات التي تقدّمها — الاسم والشركة والبريد الإلكتروني والهاتف والدولة ونوع النشاط والأقسام المهتم بها والكمية المتوقعة والرسالة — حتى نتمكن من الرد عليك.',
+      'كيف نستخدمها: تُستخدم معلوماتك للرد على استفسارك ومتابعة الأسئلة التجارية أو أسئلة المنتجات فقط. لا نبيعها ولا نشاركها مع أطراف ثالثة لأغراض تسويقية خاصة بهم.',
+      'التخزين: تُخزَّن الاستفسارات في قاعدة بيانات هذا الموقع الآمنة ولا يراها إلا فريق ريانا.',
+      'ملفات تعريف الارتباط والتخزين المحلي: يحتفظ الموقع بتفضيل صغير على جهازك لتذكّر اللغة التي اخترتها. لا يستخدم هذا الموقع ملفات تعريف ارتباط إعلانية أو تتبعاً عبر المواقع.',
+      'خياراتك: يمكنك أن تطلب منا حذف استفسار أرسلته عبر التواصل معنا من خلال نموذج الاتصال.',
+    ],
+    'legal.termsBody': [
+      'يُقدَّم محتوى هذا الموقع كمعلومات عامة عن ريانا ومجموعة منتجاتها.',
+      'توافر المنتجات: المنتجات المعروضة هنا أمثلة على الأقسام التي تقدّمها ريانا. يختلف التوافر والتعبئة والمواصفات حسب السوق ويُؤكَّد مع طلبك أو عرض السعر.',
+      'لا يُعدّ الموقع عرضاً: لا شيء في هذا الموقع يشكّل عرضاً ملزماً أو قائمة أسعار أو ضماناً للتوريد. تُتفق الشروط التجارية كتابةً بين ريانا والشريك التجاري.',
+      'الدقة: نعمل على إبقاء الأوصاف دقيقة، لكن قد تُحدَّث التفاصيل أو تُصحَّح دون إشعار.',
+      'الملكية الفكرية: اسم ريانا وشعارها ومحتوى الموقع مملوكة لريانا ولا يجوز إعادة استخدامها دون إذن.',
+      'الشروط الحاكمة: تحكم أي علاقة توريد الشروط المتفق عليها كتابةً بين الطرفين.',
+    ],
+
+    'notFound.title': 'هذه الصفحة غير موجودة',
+    'notFound.body': 'الصفحة التي تبحث عنها ليست هنا.',
+    'notFound.cta': 'العودة إلى الرئيسية',
+
+    'admin.title': 'لوحة تحكم الموقع',
+    'admin.gateTitle': 'تسجيل دخول مالك الموقع',
+    'admin.gateBody':
+      'تدير هذه اللوحة المنتجات والأقسام ومحتوى الصفحات والاستفسارات الواردة. سجّل الدخول بالحساب المالك لهذا الموقع.',
+    'admin.notOwner': 'هذا الحساب لا يملك هذا الموقع.',
+    'admin.tab.products': 'المنتجات',
+    'admin.tab.categories': 'الأقسام',
+    'admin.tab.content': 'محتوى الموقع',
+    'admin.tab.inquiries': 'الاستفسارات',
+    'admin.productsHint': 'لا تظهر المنتجات على الموقع إلا بعد نشرها.',
+    'admin.newProduct': 'منتج جديد',
+    'admin.editProduct': 'تعديل منتج',
+    'admin.newCategory': 'قسم جديد',
+    'admin.editCategory': 'تعديل قسم',
+    'admin.field.nameEn': 'الاسم (بالإنجليزية)',
+    'admin.field.nameAr': 'الاسم (بالعربية)',
+    'admin.field.descEn': 'وصف قصير (بالإنجليزية)',
+    'admin.field.descAr': 'وصف قصير (بالعربية)',
+    'admin.field.slug': 'رابط الصفحة',
+    'admin.field.image': 'رابط الصورة',
+    'admin.field.category': 'القسم',
+    'admin.field.order': 'ترتيب العرض',
+    'admin.field.packaging': 'خيارات التعبئة',
+    'admin.field.sizes': 'الأحجام المتاحة',
+    'admin.field.storage': 'التخزين',
+    'admin.field.ingredients': 'المكوّنات',
+    'admin.field.nutrition': 'المعلومات الغذائية',
+    'admin.field.spec': 'رابط ورقة المواصفات',
+    'admin.field.status': 'الحالة',
+    'admin.field.featured': 'إبراز في الصفحة الرئيسية',
+    'admin.status.published': 'منشور',
+    'admin.status.hidden': 'مخفي',
+    'admin.savedOk': 'تم حفظ التغييرات.',
+    'admin.deleteConfirm': 'حذف هذا العنصر نهائياً؟',
+    'admin.langHint': 'املأ اللغتين — الموقع يبدّل بينهما.',
+    'admin.contentHero': 'واجهة الصفحة الرئيسية',
+    'admin.contentIntro': 'تعريف العلامة',
+    'admin.contentAbout': 'صفحة من نحن',
+    'admin.contentContact': 'بيانات التواصل',
+    'admin.contentSeo': 'تحسين محركات البحث',
+    'admin.emptyInquiries': 'لا توجد استفسارات بعد.',
+    'admin.inq.status': 'الحالة',
+    'admin.inq.new': 'جديد',
+    'admin.inq.contacted': 'تم التواصل',
+    'admin.inq.progress': 'قيد المعالجة',
+    'admin.inq.completed': 'مكتمل',
+    'admin.inq.notes': 'ملاحظات داخلية',
+    'admin.inq.noNotes': 'لا ملاحظات',
+    'admin.inq.kind': 'النوع',
+    'admin.inq.partnership': 'شراكة',
+    'admin.inq.contact': 'تواصل',
+    'admin.products.empty': 'لا توجد منتجات بعد. أضف أول منتج.',
+  },
+}
+
+const LangContext = createContext(null)
+
+export function LangProvider({ children }) {
+  const [lang, setLangState] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved === 'ar' || saved === 'en') return saved
+    } catch (e) {
+      /* ignore */
+    }
+    return 'en'
+  })
+
+  useEffect(() => {
+    const dir = lang === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.lang = lang
+    document.documentElement.dir = dir
+    try {
+      localStorage.setItem(STORAGE_KEY, lang)
+    } catch (e) {
+      /* ignore */
+    }
+  }, [lang])
+
+  const value = useMemo(() => {
+    const t = (key) => {
+      const table = dict[lang] || dict.en
+      if (table[key] !== undefined) return table[key]
+      if (dict.en[key] !== undefined) return dict.en[key]
+      return key
+    }
+    return {
+      lang,
+      dir: lang === 'ar' ? 'rtl' : 'ltr',
+      isAr: lang === 'ar',
+      setLang: setLangState,
+      toggle: () => setLangState((l) => (l === 'ar' ? 'en' : 'ar')),
+      t,
+    }
+  }, [lang])
+
+  return <LangContext.Provider value={value}>{children}</LangContext.Provider>
+}
+
+export function useLang() {
+  const ctx = useContext(LangContext)
+  if (!ctx) throw new Error('useLang must be used inside LangProvider')
+  return ctx
+}
+
+/** Pick a bilingual field from a row: pick(row, 'name', lang) → nameAr / nameEn */
+export function pick(row, field, lang) {
+  if (!row) return ''
+  const primary = row[field + (lang === 'ar' ? 'Ar' : 'En')]
+  const secondary = row[field + (lang === 'ar' ? 'En' : 'Ar')]
+  return (primary && String(primary).trim()) || (secondary && String(secondary).trim()) || ''
+}
