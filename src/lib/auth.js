@@ -17,11 +17,7 @@ supabase.auth.onAuthStateChange((_event,session)=>{ Promise.resolve().then(()=>l
 export const auth = {
  getCurrentUser:()=>currentUser, isAuthenticated:()=>!!currentUser, isAppOwner:()=>isAdmin,
  onAuthChange(callback){listeners.add(callback);callback(currentUser);return()=>listeners.delete(callback)},
- async signIn(){
-  const email=window.prompt('Rayanaa administrator email:')
-  if(!email)return null
-  const password=window.prompt('Password:')
-  if(!password)return null
+ async signIn(email,password){
   const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password})
   if(error)throw error
   return loadSession(data.session)
