@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser'
 import { CheckCircle2, Loader2, AlertCircle } from 'lucide-react'
 import { useLang } from '../i18n'
 import { useCategories } from '../hooks/useSiteData'
+import { db } from '../lib/db'
 
 const BUSINESS_TYPES = [
   'importer',
@@ -92,30 +93,44 @@ export default function InquiryForm({ variant = 'partnership' }) {
   ].join('\n')
 
   try {
-    await emailjs.send(
-      'service_gqogfmx',
-      'template_mf2yh6d',
-      {
-        user_name: form.name.trim(),
-        user_email: form.email.trim(),
-        user_phone: form.phone.trim(),
-        subject,
-        message,
-      },
-      {
-        publicKey: '4l3k8JmROcaMYhnY0',
-      }
-    )
+    // Save the inquiry first so it is safely stored even if email notification fails.
+    await db.insertShared('inquiries', {
+      ...form,
+      name: form.name.trim(),
+      email: form.email.trim(),
+      subject,
+      message: form.message.trim(),
+      kind: variant,
+      language: lang,
+    })
+
+    try {
+      await emailjs.send(
+        'service_gqogfmx',
+        'template_mf2yh6d',
+        {
+          user_name: form.name.trim(),
+          user_email: form.email.trim(),
+          user_phone: form.phone.trim(),
+          subject,
+          message,
+        },
+        { publicKey: '4l3k8JmROcaMYhnY0' }
+      )
+    } catch (emailError) {
+      // The database copy is already safe; keep the customer-facing submission successful.
+      console.error('Inquiry saved, but EmailJS notification failed:', emailError)
+    }
 
     setStatus('done')
     setForm(empty)
   } catch (err) {
-    console.error('EmailJS error:', err)
+    console.error('Inquiry save error:', err)
     setStatus('error')
     setError(
       lang === 'ar'
-        ? 'تعذر إرسال رسالتك. يرجى المحاولة مرة أخرى.'
-        : 'Your message could not be sent. Please try again.'
+        ? 'تعذر حفظ رسالتك. يرجى المحاولة مرة أخرى.'
+        : 'Your message could not be saved. Please try again.'
     )
   }
   }
