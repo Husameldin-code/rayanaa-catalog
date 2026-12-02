@@ -965,6 +965,24 @@ export default function Admin() {
   const [user, setUser] = useState(() => auth.getCurrentUser())
   const [isOwner, setIsOwner] = useState(() => auth.isAppOwner())
   const [tab, setTab] = useState('products')
+  const [loginEmail, setLoginEmail] = useState('')
+  const [loginPassword, setLoginPassword] = useState('')
+  const [loginError, setLoginError] = useState('')
+  const [loginBusy, setLoginBusy] = useState(false)
+
+  const handleLogin = async (event) => {
+    event.preventDefault()
+    setLoginError('')
+    setLoginBusy(true)
+    try {
+      await auth.signIn(loginEmail, loginPassword)
+      setLoginPassword('')
+    } catch (error) {
+      setLoginError(error?.message || 'Sign-in failed. Please check your email and password.')
+    } finally {
+      setLoginBusy(false)
+    }
+  }
 
   useEffect(() => {
     const unsub = auth.onAuthChange((u) => {
@@ -988,13 +1006,40 @@ export default function Admin() {
           <h1 className="mt-5 font-display text-2xl text-primary">{t('admin.gateTitle')}</h1>
           <p className="mt-2 text-sm leading-relaxed text-[#54604a]">{t('admin.gateBody')}</p>
           {user && !isOwner ? <p className="mt-3 text-sm font-medium text-red-600">{t('admin.notOwner')}</p> : null}
-          <button
-            type="button"
-            onClick={() => auth.signIn()}
-            className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0a4d19]"
-          >
-            {user ? t('cta.signIn') : t('cta.signIn')}
-          </button>
+          <form onSubmit={handleLogin} className="mt-6 space-y-3 text-left">
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-[#54604a]">Administrator email</span>
+              <input
+                className="field w-full"
+                type="email"
+                autoComplete="username"
+                required
+                value={loginEmail}
+                onChange={(event) => setLoginEmail(event.target.value)}
+                dir="ltr"
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-[#54604a]">Password</span>
+              <input
+                className="field w-full"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={loginPassword}
+                onChange={(event) => setLoginPassword(event.target.value)}
+                dir="ltr"
+              />
+            </label>
+            {loginError ? <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{loginError}</p> : null}
+            <button
+              type="submit"
+              disabled={loginBusy}
+              className="inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0a4d19] disabled:opacity-60"
+            >
+              {loginBusy ? 'Signing in…' : t('cta.signIn')}
+            </button>
+          </form>
           <Link to="/" className="mt-4 inline-block text-xs font-medium text-[#7b8770] underline">
             {t('notFound.cta')}
           </Link>
