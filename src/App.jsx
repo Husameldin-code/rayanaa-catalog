@@ -12,6 +12,7 @@ import Partnerships from './pages/Partnerships'
 import Contact from './pages/Contact'
 import Legal from './pages/Legal'
 import NotFound from './pages/NotFound'
+import Admin from './pages/Admin'
 
 function ScrollReset({ scrollRef }) {
   const { pathname } = useLocation()
@@ -74,6 +75,7 @@ function Shell() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
