@@ -5,6 +5,7 @@ import { useLang } from '../i18n'
 import { useCategories, useProducts } from '../hooks/useSiteData'
 import { Reveal, SectionHead } from '../components/ui'
 import ProductCard from '../components/ProductCard'
+import { CategoryIcon } from '../components/CategoryArt'
 
 export default function Products() {
   const { t, lang } = useLang()
@@ -88,7 +89,7 @@ export default function Products() {
             <button
               type="button"
               onClick={() => setCategory('all')}
-              className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-semibold transition ${
                 activeCategory === 'all'
                   ? 'border-primary bg-primary text-white'
                   : 'border-primary/20 bg-white text-[#3d4a36] hover:border-primary/50'
@@ -107,6 +108,7 @@ export default function Products() {
                     : 'border-primary/20 bg-white text-[#3d4a36] hover:border-primary/50'
                 }`}
               >
+                <CategoryIcon slug={c.slug} className="h-4 w-4" />
                 {(lang === 'ar' ? c.nameAr : c.nameEn) || c.nameEn}
               </button>
             ))}
@@ -121,7 +123,7 @@ export default function Products() {
         </div>
 
         {loading ? (
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="animate-pulse rounded-2xl bg-white p-5 ring-1 ring-primary/10">
                 <div className="h-4 w-2/3 rounded bg-[#e9eddc]" />
