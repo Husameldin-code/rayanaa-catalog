@@ -203,17 +203,17 @@ export default function Home() {
                   <Img
                     src={c.image}
                     alt={(lang === 'ar' ? c.nameAr : c.nameEn) || ''}
-                    className="aspect-[16/10] w-full"
+                    className="h-44 w-full sm:h-48"
                     imgClassName="group-hover:scale-[1.06]"
                   />
                 ) : (
-                  <div className="relative flex h-24 items-center justify-between overflow-hidden bg-gradient-to-br from-[#0B5E1E] via-[#0a4d19] to-[#083f14] px-5">
+                  <div className="relative flex h-44 items-center justify-between overflow-hidden bg-gradient-to-br from-[#0B5E1E] via-[#0a4d19] to-[#083f14] px-7 sm:h-48">
                     <div
                       className="pointer-events-none absolute inset-0 opacity-40"
                       style={{ background: 'radial-gradient(circle at 88% 10%, #D4AF37, transparent 58%)' }}
                     />
-                    <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-secondary/50 bg-white/5 text-secondary">
-                      <CategoryIcon slug={c.slug} className="h-5 w-5" />
+                    <span className="relative inline-flex h-24 w-24 items-center justify-center rounded-3xl border border-secondary/60 bg-white/10 text-secondary shadow-lg">
+                      <CategoryIcon slug={c.slug} className="h-16 w-16" />
                     </span>
                     <span className="relative font-display text-3xl text-white/20">
                       {String(i + 1).padStart(2, '0')}
